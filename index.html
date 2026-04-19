@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloodGuard — Flood Monitoring &amp; Early Warning System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/navigation.css">
+</head>
+<body>
+
+<!-- ========== SIDEBAR (TOC) ========== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar__header">
+    <h3>Contents</h3>
+  </div>
+  <div class="sidebar__list">
+    <div class="sidebar__item active" data-slide="0"><span class="sidebar__num">1</span> Title</div>
+    <div class="sidebar__item" data-slide="1"><span class="sidebar__num">2</span> Problem Statement</div>
+    <div class="sidebar__item" data-slide="2"><span class="sidebar__num">3</span> Key Issues</div>
+    <div class="sidebar__item" data-slide="3"><span class="sidebar__num">4</span> Background &amp; Significance</div>
+    <div class="sidebar__item" data-slide="4"><span class="sidebar__num">5</span> Typhoon Sendong</div>
+    <div class="sidebar__item" data-slide="5"><span class="sidebar__num">6</span> How CS Can Help</div>
+    <div class="sidebar__item" data-slide="6"><span class="sidebar__num">7</span> Review of Related Literature</div>
+    <div class="sidebar__item" data-slide="7"><span class="sidebar__num">8</span> RRL: Project NOAH</div>
+    <div class="sidebar__item" data-slide="8"><span class="sidebar__num">9</span> RRL: PAGASA &amp; STREAM-EWS</div>
+    <div class="sidebar__item" data-slide="9"><span class="sidebar__num">10</span> RRL: GIZ &amp; Academic Studies</div>
+    <div class="sidebar__item" data-slide="10"><span class="sidebar__num">11</span> RRL: Common Gaps</div>
+    <div class="sidebar__item" data-slide="11"><span class="sidebar__num">12</span> Proposed Solution</div>
+    <div class="sidebar__item" data-slide="12"><span class="sidebar__num">13</span> Core Features (Part 1)</div>
+    <div class="sidebar__item" data-slide="13"><span class="sidebar__num">14</span> Core Features (Part 2)</div>
+    <div class="sidebar__item" data-slide="14"><span class="sidebar__num">15</span> Key Algorithms</div>
+    <div class="sidebar__item" data-slide="15"><span class="sidebar__num">16</span> System Architecture</div>
+    <div class="sidebar__item" data-slide="16"><span class="sidebar__num">17</span> Implementation Steps</div>
+    <div class="sidebar__item" data-slide="17"><span class="sidebar__num">18</span> Expected Benefits</div>
+    <div class="sidebar__item" data-slide="18"><span class="sidebar__num">19</span> Conclusion</div>
+    <div class="sidebar__item" data-slide="19"><span class="sidebar__num">20</span> Thank You</div>
+  </div>
+</nav>
+<div class="sidebar-overlay"></div>
+
+<!-- Sidebar Toggle -->
+<button class="sidebar-toggle" id="sidebar-toggle" title="Toggle Table of Contents (S)">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+</button>
+
+<!-- Eye Toggle -->
+<button class="eye-toggle" id="eye-toggle" title="Toggle UI (H)">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+  <div class="progress-bar__fill" style="width: 5%;"></div>
+</div>
+
+<!-- ========== PRESENTATION ========== -->
+<div class="presentation">
+
+  <!-- ==================== SLIDE 1: TITLE ==================== -->
+  <section class="slide slide--gradient active" id="slide-1">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">01</div>
+    <div class="slide__content slide__content--centered">
+      <!-- Flood Icon SVG -->
+      <div class="anim-zoom delay-1" style="margin-bottom: 24px;">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="38" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <path d="M20 50 Q30 40 40 50 Q50 60 60 50" stroke="#00bcd4" stroke-width="3" fill="none" stroke-linecap="round">
+            <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M20 50 Q30 40 40 50 Q50 60 60 50;M20 50 Q30 60 40 50 Q50 40 60 50;M20 50 Q30 40 40 50 Q50 60 60 50"/>
+          </path>
+          <path d="M15 55 Q27 45 40 55 Q53 65 65 55" stroke="rgba(0,188,212,0.4)" stroke-width="2" fill="none" stroke-linecap="round">
+            <animate attributeName="d" dur="3.5s" repeatCount="indefinite" values="M15 55 Q27 45 40 55 Q53 65 65 55;M15 55 Q27 65 40 55 Q53 45 65 55;M15 55 Q27 45 40 55 Q53 65 65 55"/>
+          </path>
+          <circle cx="40" cy="28" r="6" fill="#3498db" opacity="0.8"/>
+          <path d="M40 18 L40 22" stroke="#3498db" stroke-width="2" stroke-linecap="round"/>
+          <path d="M34 20 L37 23" stroke="#3498db" stroke-width="2" stroke-linecap="round"/>
+          <path d="M46 20 L43 23" stroke="#3498db" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="label anim-fade delay-2">A Computer Science Solution for Disaster Preparedness</p>
+      <h1 class="anim-up delay-3" style="font-size: 2.8rem; max-width: 850px;">Flood Monitoring and Early Warning System</h1>
+      <div class="divider anim-fade delay-4"></div>
+      <p class="subtitle anim-up delay-5" style="max-width: 700px;">Focus: <strong>Iligan City</strong> and <strong>Northern Mindanao</strong>, Philippines</p>
+
+      <div class="mt-4 anim-up delay-7" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <p style="font-size: 0.95rem; font-weight: 600;">Proposed by</p>
+        <p style="font-size: 1.3rem; font-weight: 700;">Uelmark G. Valdehueza</p>
+        <p style="font-size: 0.88rem; opacity: 0.8;">Bachelor of Science in Computer Science — Second Year (Set B)</p>
+        <div style="margin-top: 8px; padding: 6px 18px; border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; font-size: 0.78rem; opacity: 0.7;">
+          For: Sir <strong>Syril Glein Flores</strong> &nbsp;|&nbsp; Subject: <strong>CS24</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: PROBLEM STATEMENT ==================== -->
+  <section class="slide slide--white" id="slide-2">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">02</div>
+    <div class="slide__content slide__content--split">
+      <div>
+        <p class="label anim-fade delay-1" style="color: var(--accent-blue);">Section 1</p>
+        <h2 class="anim-left delay-2" style="color: var(--primary-blue);">Problem Statement</h2>
+        <div class="divider anim-fade delay-3"></div>
+        <p class="anim-up delay-4 mt-2" style="font-size: 1.05rem; line-height: 1.8;">
+          <strong>Flooding</strong> is one of the most frequent and damaging disasters in the Philippines. Heavy rainfall, typhoons, and rising river levels cause <strong>flash floods</strong>, especially in urban and riverine areas like <strong>Iligan City</strong> in <strong>Northern Mindanao</strong>.
+        </p>
+        <p class="anim-up delay-5 mt-2" style="font-size: 1.05rem; line-height: 1.8;">
+          Even with national systems, many communities (especially in Mindanao) still face <strong>late alerts</strong>, leading to preventable losses. A <strong>CS-driven system</strong> can solve this through accurate, real-time, and personalized early warnings.
+        </p>
+      </div>
+      <div class="anim-zoom delay-4">
+        <!-- Flood illustration SVG -->
+        <svg viewBox="0 0 400 320" fill="none" style="width: 100%; max-width: 420px;">
+          <!-- Sky -->
+          <rect width="400" height="320" rx="16" fill="#e8f4fd"/>
+          <!-- Rain clouds -->
+          <ellipse cx="120" cy="60" rx="50" ry="28" fill="#b0c4de"/>
+          <ellipse cx="160" cy="55" rx="40" ry="24" fill="#9bb5cf"/>
+          <ellipse cx="280" cy="70" rx="45" ry="25" fill="#b0c4de"/>
+          <ellipse cx="310" cy="65" rx="35" ry="22" fill="#9bb5cf"/>
+          <!-- Rain drops -->
+          <g stroke="#3498db" stroke-width="1.5" stroke-linecap="round" opacity="0.5">
+            <line x1="100" y1="90" x2="97" y2="110"><animate attributeName="y1" values="90;130;90" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y2" values="110;150;110" dur="1.2s" repeatCount="indefinite"/></line>
+            <line x1="130" y1="85" x2="127" y2="105"><animate attributeName="y1" values="85;125;85" dur="1s" repeatCount="indefinite"/><animate attributeName="y2" values="105;145;105" dur="1s" repeatCount="indefinite"/></line>
+            <line x1="155" y1="80" x2="152" y2="100"><animate attributeName="y1" values="80;120;80" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y2" values="100;140;100" dur="1.4s" repeatCount="indefinite"/></line>
+            <line x1="270" y1="95" x2="267" y2="115"><animate attributeName="y1" values="95;135;95" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y2" values="115;155;115" dur="1.1s" repeatCount="indefinite"/></line>
+            <line x1="300" y1="90" x2="297" y2="110"><animate attributeName="y1" values="90;130;90" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y2" values="110;150;110" dur="1.3s" repeatCount="indefinite"/></line>
+          </g>
+          <!-- Houses -->
+          <rect x="60" y="180" width="60" height="50" fill="#e67e22" rx="3"/>
+          <polygon points="60,180 90,155 120,180" fill="#c0392b"/>
+          <rect x="75" y="200" width="15" height="30" fill="#8B4513"/>
+          <rect x="240" y="190" width="55" height="45" fill="#e67e22" rx="3"/>
+          <polygon points="240,190 267,168 295,190" fill="#c0392b"/>
+          <rect x="253" y="205" width="13" height="30" fill="#8B4513"/>
+          <!-- Flood water -->
+          <path d="M0 240 Q50 230 100 240 Q150 250 200 240 Q250 230 300 240 Q350 250 400 240 L400 320 L0 320 Z" fill="#3498db" opacity="0.7">
+            <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M0 240 Q50 230 100 240 Q150 250 200 240 Q250 230 300 240 Q350 250 400 240 L400 320 L0 320 Z;M0 240 Q50 250 100 240 Q150 230 200 240 Q250 250 300 240 Q350 230 400 240 L400 320 L0 320 Z;M0 240 Q50 230 100 240 Q150 250 200 240 Q250 230 300 240 Q350 250 400 240 L400 320 L0 320 Z"/>
+          </path>
+          <path d="M0 260 Q60 250 120 260 Q180 270 240 260 Q300 250 360 260 Q380 265 400 260 L400 320 L0 320 Z" fill="#2980b9" opacity="0.6">
+            <animate attributeName="d" dur="4s" repeatCount="indefinite" values="M0 260 Q60 250 120 260 Q180 270 240 260 Q300 250 360 260 Q380 265 400 260 L400 320 L0 320 Z;M0 260 Q60 270 120 260 Q180 250 240 260 Q300 270 360 260 Q380 255 400 260 L400 320 L0 320 Z;M0 260 Q60 250 120 260 Q180 270 240 260 Q300 250 360 260 Q380 265 400 260 L400 320 L0 320 Z"/>
+          </path>
+          <!-- Warning sign -->
+          <g transform="translate(185, 170)">
+            <polygon points="15,0 30,26 0,26" fill="#f39c12" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="15" y="22" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">!</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: KEY ISSUES ==================== -->
+  <section class="slide slide--light" id="slide-3">
+    <div class="section-number">03</div>
+    <div class="slide__content">
+      <p class="label anim-fade delay-1" style="color: var(--accent-blue);">Key Challenges</p>
+      <h2 class="anim-up delay-2" style="color: var(--primary-blue);">Key Issues in Flood Disaster Response</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="grid-2 mt-3">
+        <div class="card anim-up delay-3">
+          <div class="card__icon card__icon--orange">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>Delayed or Non-Localized Warnings</h4>
+          <p>National alerts often arrive too late for barangay-level action. Many communities in Mindanao receive warnings only after flooding has already begun, leaving no time for evacuation.</p>
+        </div>
+
+        <div class="card anim-up delay-4">
+          <div class="card__icon card__icon--red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h4>Limited Real-Time Monitoring in Barangays</h4>
+          <p>Many flood-prone barangays lack real-time sensors to monitor river and water levels. Without hyper-local data, predictions remain inaccurate and response remains reactive instead of proactive.</p>
+        </div>
+
+        <div class="card anim-up delay-5">
+          <div class="card__icon card__icon--blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Inefficient Evacuation and Response</h4>
+          <p>Without optimized routing and coordinated communication, evacuation efforts become chaotic. Rescue trucks and personnel often lack data-driven guidance on which routes are safe and passable.</p>
+        </div>
+
+        <div class="card anim-up delay-6">
+          <div class="card__icon card__icon--cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h4>High Risk to Lives, Homes, Businesses &amp; Infrastructure</h4>
+          <p>Flooding disrupts everything — lives are lost, homes destroyed, businesses shut down, and infrastructure damaged. The economic and human cost compounds with every delayed or missed warning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: BACKGROUND & SIGNIFICANCE ==================== -->
+  <section class="slide slide--blue" id="slide-4">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">04</div>
+    <div class="slide__content">
+      <p class="label anim-fade delay-1">Section 2</p>
+      <h2 class="anim-up delay-2">Background and Significance</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="slide__content--split mt-3" style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+        <div>
+          <p class="anim-left delay-4" style="font-size: 1.05rem; line-height: 1.8;">
+            The Philippines ranks among the <strong>world's most disaster-prone countries</strong>. In Iligan City, major floods (e.g., <strong>Typhoon Sendong in 2011</strong>) caused hundreds of deaths and widespread damage.
+          </p>
+          <p class="anim-left delay-5 mt-2" style="font-size: 1.05rem; line-height: 1.8;">
+            Flooding disrupts <strong>education</strong>, <strong>transportation</strong>, and the <strong>local economy</strong>. Vulnerable communities bear the brunt of these disasters, with losses compounding year after year.
+          </p>
+          <div class="highlight-box anim-up delay-6 mt-3">
+            <p style="font-size: 0.95rem; line-height: 1.7;">
+              This directly aligns with <strong>Algorithm and Complexity</strong> topics: efficient data processing, predictive modeling, graph-based routing, and optimization algorithms are essential for a perfect system.
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="grid-2" style="gap: 16px;">
+            <div class="card card--blue anim-zoom delay-4 text-center" style="padding: 24px;">
+              <div class="stat__value" data-count="26" data-suffix="+">0+</div>
+              <div class="stat__label" style="color: rgba(255,255,255,0.7);">Typhoons per year (avg.)</div>
+            </div>
+            <div class="card card--blue anim-zoom delay-5 text-center" style="padding: 24px;">
+              <div class="stat__value" data-count="1200" data-suffix="+">0+</div>
+              <div class="stat__label" style="color: rgba(255,255,255,0.7);">Deaths from Sendong (2011)</div>
+            </div>
+            <div class="card card--blue anim-zoom delay-6 text-center" style="padding: 24px;">
+              <div class="stat__value" data-count="3" data-prefix="#" style="font-size: 2.4rem;">0</div>
+              <div class="stat__label" style="color: rgba(255,255,255,0.7);">Most disaster-prone country</div>
+            </div>
+            <div class="card card--blue anim-zoom delay-7 text-center" style="padding: 24px;">
+              <div class="stat__value" style="font-size: 2.2rem;">💰</div>
+              <div class="stat__label" style="color: rgba(255,255,255,0.7);">Billions in annual damage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: TYPHOON SENDONG ==================== -->
+  <section class="slide slide--dark" id="slide-5">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">05</div>
+    <div class="slide__content slide__content--split">
+      <div>
+        <p class="label anim-fade delay-1">Iligan City, December 2011</p>
+        <h2 class="anim-left delay-2">Typhoon Sendong</h2>
+        <div class="divider anim-fade delay-3"></div>
+        <p class="anim-up delay-4 mt-2" style="font-size: 1.05rem; line-height: 1.8;">
+          In <strong>December 2011</strong>, Typhoon Sendong (international name: Washi) devastated Iligan City and Cagayan de Oro. It brought intense rainfall that caused <strong>massive flash floods</strong> and landslides in Northern Mindanao.
+        </p>
+        <p class="anim-up delay-5 mt-2" style="font-size: 1.05rem; line-height: 1.8;">
+          <strong>Hundreds of deaths</strong> occurred, with thousands displaced. Entire communities along riverbanks were swept away. The disaster exposed critical weaknesses in the country's <strong>early warning systems</strong> and <strong>local disaster preparedness</strong>.
+        </p>
+        <p class="anim-up delay-6 mt-2" style="font-size: 1.05rem; line-height: 1.8;">
+          The widespread damage to homes, infrastructure, and livelihoods made Sendong a turning point — underscoring the urgent need for <strong>localized, technology-driven flood monitoring</strong>.
+        </p>
+      </div>
+      <div class="anim-zoom delay-5">
+        <!-- Typhoon / Storm SVG illustration -->
+        <svg viewBox="0 0 380 340" fill="none" style="width:100%; max-width:400px;">
+          <rect width="380" height="340" rx="16" fill="#0e2f44"/>
+          <!-- Storm spiral -->
+          <g transform="translate(190,140)">
+            <circle r="80" stroke="rgba(52,152,219,0.2)" stroke-width="1" fill="none">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="55" stroke="rgba(52,152,219,0.3)" stroke-width="1.5" fill="none">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="15s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="30" stroke="rgba(0,188,212,0.4)" stroke-width="2" fill="none">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="8" fill="rgba(255,255,255,0.15)"/>
+            <!-- Spiral arms -->
+            <path d="M0 0 Q30 -20 60 -50 Q80 -70 100 -60" stroke="rgba(52,152,219,0.4)" stroke-width="2" fill="none">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+            </path>
+            <path d="M0 0 Q-30 20 -60 50 Q-80 70 -100 60" stroke="rgba(52,152,219,0.4)" stroke-width="2" fill="none">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+            </path>
+            <path d="M0 0 Q20 30 50 60 Q70 80 60 100" stroke="rgba(0,188,212,0.3)" stroke-width="2" fill="none">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+            </path>
+          </g>
+          <!-- Rising water at bottom -->
+          <path d="M0 280 Q50 270 100 280 Q150 290 200 280 Q250 270 300 280 Q350 290 380 280 L380 340 L0 340 Z" fill="rgba(52,152,219,0.5)">
+            <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M0 280 Q50 270 100 280 Q150 290 200 280 Q250 270 300 280 Q350 290 380 280 L380 340 L0 340 Z;M0 280 Q50 290 100 280 Q150 270 200 280 Q250 290 300 280 Q350 270 380 280 L380 340 L0 340 Z;M0 280 Q50 270 100 280 Q150 290 200 280 Q250 270 300 280 Q350 290 380 280 L380 340 L0 340 Z"/>
+          </path>
+          <!-- Text overlay -->
+          <text x="190" y="310" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" fill="rgba(255,255,255,0.6)" font-weight="600">Typhoon Sendong — Dec 2011</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: HOW CS CAN HELP ==================== -->
+  <section class="slide slide--white" id="slide-6">
+    <div class="section-number">06</div>
+    <div class="slide__content">
+      <p class="label anim-fade delay-1" style="color: var(--accent-blue);">The CS Advantage</p>
+      <h2 class="anim-up delay-2" style="color: var(--primary-blue);">How Computer Science Can Help</h2>
+      <div class="divider anim-fade delay-3"></div>
+      <p class="anim-up delay-3 mt-2" style="font-size: 1.02rem; max-width: 800px;">A well-implemented CS solution can transform disaster response in the Philippines:</p>
+
+      <div class="grid-4 mt-3">
+        <div class="card anim-up-bounce delay-4 text-center" style="border-top: 4px solid var(--accent-green);">
+          <div style="font-size: 2rem; margin-bottom: 12px;">🛡️</div>
+          <h4 style="color: var(--accent-green);">Reduce Casualties &amp; Property Damage</h4>
+          <p>Early, accurate warnings give communities time to evacuate and protect assets before flood waters arrive.</p>
+        </div>
+        <div class="card anim-up-bounce delay-5 text-center" style="border-top: 4px solid var(--accent-blue);">
+          <div style="font-size: 2rem; margin-bottom: 12px;">⚡</div>
+          <h4 style="color: var(--accent-blue);">Enable Faster Evacuation &amp; Resource Allocation</h4>
+          <p>Optimized routing and real-time data allow rescue teams to allocate resources efficiently and evacuate quickly.</p>
+        </div>
+        <div class="card anim-up-bounce delay-6 text-center" style="border-top: 4px solid var(--accent-orange);">
+          <div style="font-size: 2rem; margin-bottom: 12px;">🏛️</div>
+          <h4 style="color: var(--accent-orange);">Support LGUs &amp; Communities</h4>
+          <p>Provide local government units and barangay officials with dashboards, alerts, and actionable intelligence.</p>
+        </div>
+        <div class="card anim-up-bounce delay-7 text-center" style="border-top: 4px solid var(--accent-cyan);">
+          <div style="font-size: 2rem; margin-bottom: 12px;">🔗</div>
+          <h4 style="color: var(--accent-cyan);">Integrate with PAGASA &amp; DOST</h4>
+          <p>Seamless integration with existing PAGASA and DOST systems for nationwide scalability and data sharing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: RRL OVERVIEW ==================== -->
+  <section class="slide slide--blue" id="slide-7">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">07</div>
+    <div class="slide__content slide__content--centered">
+      <p class="label anim-fade delay-1">Section 3</p>
+      <h2 class="anim-zoom delay-2" style="font-size: 2.4rem;">Review of Related Literature</h2>
+      <div class="divider anim-fade delay-3"></div>
+      <p class="subtitle anim-up delay-4" style="max-width: 700px;">
+        Several systems already exist in the Philippines, but most have limitations in <strong>localization</strong>, <strong>real-time accuracy</strong>, and <strong>community reach</strong>.
+      </p>
+
+      <div class="grid-4 mt-4" style="max-width: 900px;">
+        <div class="card card--blue anim-up delay-5 text-center" style="padding: 20px;">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">🗺️</div>
+          <p class="font-semibold" style="font-size: 0.85rem;">Project NOAH</p>
+        </div>
+        <div class="card card--blue anim-up delay-6 text-center" style="padding: 20px;">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">📡</div>
+          <p class="font-semibold" style="font-size: 0.85rem;">PAGASA FFWSDO &amp; Multi-Hazard EWS</p>
+        </div>
+        <div class="card card--blue anim-up delay-7 text-center" style="padding: 20px;">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">📱</div>
+          <p class="font-semibold" style="font-size: 0.85rem;">STREAM-EWS Project</p>
+        </div>
+        <div class="card card--blue anim-up delay-8 text-center" style="padding: 20px;">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">🏘️</div>
+          <p class="font-semibold" style="font-size: 0.85rem;">GIZ LFEWS &amp; Academic Studies</p>
+        </div>
+      </div>
+
+      <p class="anim-fade delay-9 mt-3 opacity-70" style="font-size: 0.85rem;">
+        The next slides cover each system in detail, along with their limitations and common gaps.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: RRL — PROJECT NOAH ==================== -->
+  <section class="slide slide--light" id="slide-8">
+    <div class="section-number">08</div>
+    <div class="slide__content slide__content--split">
+      <div>
+        <span class="badge badge--blue anim-fade delay-1">Related Literature</span>
+        <h2 class="anim-left delay-2 mt-2" style="color: var(--primary-blue);">Project NOAH</h2>
+        <p class="anim-fade delay-2 text-sm opacity-70">UP Resilience Institute</p>
+        <div class="divider anim-fade delay-3"></div>
+        <p class="anim-up delay-4 mt-2" style="line-height: 1.8;">
+          Provides <strong>nationwide flood hazard maps</strong>, inundation simulations, and impact-based forecasting. It uses historical rainfall data and shows affected barangays.
+        </p>
+        <p class="anim-up delay-5 mt-2" style="line-height: 1.8;">
+          Project NOAH integrates geospatial analysis and hydrological modeling to visualize flood risk across the Philippines, serving as a critical tool for national-level disaster planning.
+        </p>
+        <div class="limitation anim-up delay-6">
+          <strong>Limitation:</strong> Still in beta; lacks hyper-local real-time sensors in many Mindanao areas. Limited community-level granularity for barangay-specific alerts.
+        </div>
+      </div>
+      <div class="anim-right delay-5">
+        <!-- Map-like SVG illustration -->
+        <svg viewBox="0 0 360 300" fill="none" style="width:100%; max-width: 380px;">
+          <rect width="360" height="300" rx="16" fill="#f0f7ff"/>
+          <!-- Philippines outline simplified -->
+          <g transform="translate(100,30)" opacity="0.6">
+            <path d="M80 0 L95 20 L100 50 L90 80 L100 110 L85 140 L90 170 L75 200 L60 220 L50 200 L55 170 L40 150 L45 120 L35 100 L40 70 L50 50 L60 30 Z" fill="#3498db" opacity="0.3" stroke="#2980b9" stroke-width="1.5"/>
+            <path d="M30 80 L45 75 L40 100 L25 95 Z" fill="#3498db" opacity="0.25" stroke="#2980b9" stroke-width="1"/>
+            <path d="M100 60 L120 55 L125 75 L110 80 Z" fill="#3498db" opacity="0.25" stroke="#2980b9" stroke-width="1"/>
+            <!-- Mindanao highlight -->
+            <ellipse cx="70" cy="190" rx="35" ry="25" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5,5">
+              <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2s" repeatCount="indefinite"/>
+            </ellipse>
+            <text x="70" y="230" text-anchor="middle" font-size="9" fill="#e74c3c" font-weight="600">MINDANAO</text>
+          </g>
+          <!-- Hazard map grid overlay -->
+          <g opacity="0.15" stroke="#2980b9" stroke-width="0.5">
+            <line x1="0" y1="60" x2="360" y2="60"/>
+            <line x1="0" y1="120" x2="360" y2="120"/>
+            <line x1="0" y1="180" x2="360" y2="180"/>
+            <line x1="0" y1="240" x2="360" y2="240"/>
+            <line x1="72" y1="0" x2="72" y2="300"/>
+            <line x1="144" y1="0" x2="144" y2="300"/>
+            <line x1="216" y1="0" x2="216" y2="300"/>
+            <line x1="288" y1="0" x2="288" y2="300"/>
+          </g>
+          <!-- Legend -->
+          <rect x="20" y="250" width="140" height="35" rx="6" fill="white" stroke="#e0e0e0" stroke-width="1"/>
+          <circle cx="38" cy="267" r="6" fill="#27ae60" opacity="0.6"/><text x="50" y="271" font-size="8" fill="#555">Low</text>
+          <circle cx="83" cy="267" r="6" fill="#f39c12" opacity="0.6"/><text x="95" y="271" font-size="8" fill="#555">Med</text>
+          <circle cx="128" cy="267" r="6" fill="#e74c3c" opacity="0.6"/><text x="140" y="271" font-size="8" fill="#555">High</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: RRL — PAGASA & STREAM-EWS ==================== -->
+  <section class="slide slide--white" id="slide-9">
+    <div class="section-number">09</div>
+    <div class="slide__content">
+      <span class="badge badge--blue anim-fade delay-1">Related Literature</span>
+      <h2 class="anim-up delay-2 mt-2" style="color: var(--primary-blue);">PAGASA FFWSDO &amp; STREAM-EWS</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="grid-2 mt-3">
+        <!-- PAGASA -->
+        <div class="card anim-left delay-4" style="border-left: 4px solid var(--accent-blue);">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="card__icon card__icon--blue" style="margin-bottom:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h4 style="margin-bottom: 0;">PAGASA Flood Forecasting (FFWSDO)</h4>
+          </div>
+          <p class="mt-1" style="line-height: 1.7;">
+            Telemetered systems for river basins with early bulletins. Recent expansions include <strong>impact-based alerts</strong> through the <strong>Multi-Hazard Impact-Based Early Warning System</strong> (launched 2023–2024).
+          </p>
+          <div class="limitation">
+            <strong>Limitation:</strong> National scale; not always personalized or fast enough for barangay-level action. Coverage gaps remain in remote Mindanao areas.
+          </div>
+        </div>
+
+        <!-- STREAM-EWS -->
+        <div class="card anim-right delay-5" style="border-left: 4px solid var(--accent-cyan);">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="card__icon card__icon--cyan" style="margin-bottom:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h4 style="margin-bottom: 0;">STREAM-EWS Project</h4>
+          </div>
+          <p class="text-sm opacity-70 mb-1">People in Need + GSMA + PAGASA — Mindanao-focused, 2023–2025</p>
+          <p style="line-height: 1.7;">
+            Installed <strong>19 flood sensors</strong> and weather stations in <strong>15 remote areas</strong>. Reached <strong>55,200 users</strong> via mobile alerts. Strong community integration and Mindanao-specific deployment.
+          </p>
+          <div class="limitation" style="border-left-color: var(--accent-orange); color: var(--accent-orange); background: rgba(230,126,34,0.08);">
+            <strong>Note:</strong> Still expanding coverage; limited to partner communities. Not yet integrated with ML prediction models.
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box anim-up delay-7 mt-3" style="display: flex; align-items: center; gap: 16px;">
+        <div style="font-size: 1.5rem;">📊</div>
+        <div>
+          <p style="font-size: 0.9rem; line-height: 1.6;">
+            <strong>Key stats from STREAM-EWS:</strong> 19 flood sensors deployed, 15 remote areas covered, 55,200 users reached via mobile — a strong foundation but still limited in ML-driven prediction and automated routing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: RRL — GIZ & ACADEMIC STUDIES ==================== -->
+  <section class="slide slide--light" id="slide-10">
+    <div class="section-number">10</div>
+    <div class="slide__content">
+      <span class="badge badge--blue anim-fade delay-1">Related Literature</span>
+      <h2 class="anim-up delay-2 mt-2" style="color: var(--primary-blue);">GIZ LFEWS &amp; Local Academic Studies</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="grid-2 mt-3">
+        <!-- GIZ -->
+        <div class="card anim-left delay-4" style="border-top: 4px solid var(--accent-green);">
+          <h4 style="color: var(--accent-green);">GIZ Local Flood Early Warning Systems (LFEWS)</h4>
+          <p class="mt-1" style="line-height: 1.7;">
+            Deployed <strong>16 community-operated systems</strong> since 2007 across provinces. Uses <strong>low-cost sensors</strong> and <strong>LGU-managed alerts</strong>. Proven effective in reducing flood casualties at the community level.
+          </p>
+          <div class="limitation">
+            <strong>Limitation:</strong> Limited in automation and ML prediction. Manual dissemination of alerts reduces response speed. Scaling to new areas requires significant LGU investment.
+          </div>
+        </div>
+
+        <!-- Academic Studies -->
+        <div class="card anim-right delay-5" style="border-top: 4px solid var(--accent-blue);">
+          <h4 style="color: var(--accent-blue);">Local Academic Studies</h4>
+          <ul style="margin-top: 12px; line-height: 1.9;">
+            <li class="anim-up delay-6" style="padding: 6px 0; border-bottom: 1px solid var(--light-gray); font-size: 0.92rem;">
+              <strong>IoT-based systems with ML</strong> — Genetic Algorithm-based Neuro-Fuzzy, ANN, DNN, LSTM for water-level forecasting in basins like Isabela and Biliran (studies 2018–2025).
+            </li>
+            <li class="anim-up delay-7" style="padding: 6px 0; border-bottom: 1px solid var(--light-gray); font-size: 0.92rem;">
+              <strong>MSU-IIT's real-time telemetry project</strong> for Iligan flood monitoring (2023). Provides localized sensor data specifically for Iligan City river systems.
+            </li>
+            <li class="anim-up delay-8" style="padding: 6px 0; font-size: 0.92rem;">
+              <strong>Iligan City's eCitizen App</strong> and Disaster Risk Portal (2025) for emergency reporting. Enables citizens to report flooding in real-time via mobile.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 11: COMMON GAPS ==================== -->
+  <section class="slide slide--dark" id="slide-11">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">11</div>
+    <div class="slide__content slide__content--centered">
+      <span class="badge badge--red anim-fade delay-1" style="background: rgba(231,76,60,0.2); color: #fca5a5;">Critical Gaps Identified</span>
+      <h2 class="anim-zoom delay-2 mt-2">Common Gaps Across Existing Systems</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="grid-3 mt-4" style="max-width: 1000px;">
+        <div class="card card--blue anim-up delay-4">
+          <div style="font-size: 1.8rem; margin-bottom: 12px;">🤖</div>
+          <h4>No Integrated ML + Graph Algorithms</h4>
+          <p>Lack of integrated ML prediction combined with graph algorithms for evacuation routes. Systems treat forecasting and routing as separate problems.</p>
+        </div>
+        <div class="card card--blue anim-up delay-5">
+          <div style="font-size: 1.8rem; margin-bottom: 12px;">📢</div>
+          <h4>Manual Dissemination</h4>
+          <p>Dependency on manual dissemination of warnings. Many alerts still rely on radio, megaphones, or word-of-mouth rather than automated push notifications.</p>
+        </div>
+        <div class="card card--blue anim-up delay-6">
+          <div style="font-size: 1.8rem; margin-bottom: 12px;">📉</div>
+          <h4>Limited Scalability</h4>
+          <p>Limited scalability in provinces like Lanao del Norte. Most pilot systems remain small-scale and lack the architecture to expand efficiently.</p>
+        </div>
+      </div>
+
+      <div class="anim-up delay-8 mt-4" style="max-width: 800px; background: rgba(255,255,255,0.06); border-radius: var(--radius-md); padding: 20px 28px; border: 1px solid rgba(255,255,255,0.1);">
+        <p style="font-size: 0.95rem; line-height: 1.7; text-align: left;">
+          These gaps point to the need for a <strong>unified, intelligent system</strong> that combines IoT sensors, machine learning forecasting, graph-based safe routing, and automated mobile alerts — all in one platform, localized for Iligan and Northern Mindanao.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 12: PROPOSED SOLUTION ==================== -->
+  <section class="slide slide--gradient" id="slide-12">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">12</div>
+    <div class="slide__content slide__content--centered">
+      <p class="label anim-fade delay-1">Section 4 — Proposed CS Solution</p>
+      <h2 class="anim-zoom delay-2" style="font-size: 2.6rem;">Localized FloodGuard</h2>
+      <p class="subtitle anim-up delay-3" style="max-width: 750px;">
+        Real-Time Flood Monitoring and Early Warning System for <strong>Iligan</strong> and <strong>Northern Mindanao</strong>
+      </p>
+      <div class="divider anim-fade delay-4"></div>
+
+      <div class="grid-3 mt-4" style="max-width: 900px;">
+        <div class="card card--blue anim-up-bounce delay-5 text-center">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">📡</div>
+          <h4>IoT Sensors</h4>
+          <p>Ultrasonic water-level sensors, rain gauges, and flow sensors in rivers, creeks, and flood-prone barangays.</p>
+        </div>
+        <div class="card card--blue anim-up-bounce delay-6 text-center">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">🧠</div>
+          <h4>ML Prediction</h4>
+          <p>LSTM and Random Forest models forecast flood levels 1–6 hours ahead using sensor data + PAGASA weather API.</p>
+        </div>
+        <div class="card card--blue anim-up-bounce delay-7 text-center">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">📲</div>
+          <h4>Mobile Alerts</h4>
+          <p>Personalized SMS/app push alerts based on user location, with crowdsourced reports and evacuation maps.</p>
+        </div>
+      </div>
+
+      <div class="flow anim-up delay-9 mt-4">
+        <div class="flow__node">Sensors</div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__node">Telemetry</div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__node">Database</div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__node flow__node--highlight">ML Engine</div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__node">Alert Engine</div>
+        <div class="flow__arrow">→</div>
+        <div class="flow__node">App + Dashboard</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 13: CORE FEATURES PART 1 ==================== -->
+  <section class="slide slide--white" id="slide-13">
+    <div class="section-number">13</div>
+    <div class="slide__content">
+      <span class="badge badge--blue anim-fade delay-1">Core Features — Part 1</span>
+      <h2 class="anim-up delay-2 mt-2" style="color: var(--primary-blue);">IoT Sensor Network &amp; Real-Time Processing</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="slide__content--split mt-3" style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        <div>
+          <div class="card anim-left delay-4 mb-3" style="border-left: 4px solid var(--accent-cyan);">
+            <h4 style="color: var(--accent-cyan);">IoT Sensor Network</h4>
+            <p class="mt-1" style="line-height: 1.8;">
+              <strong>Ultrasonic water-level sensors</strong>, <strong>rain gauges</strong>, and <strong>flow sensors</strong> deployed in rivers, creeks, and flood-prone barangays. Data transmitted via <strong>LoRaWAN</strong> or <strong>GSM</strong> for low-cost, reliable coverage even in remote areas.
+            </p>
+            <div class="flex gap-2 mt-2" style="flex-wrap: wrap;">
+              <span class="badge badge--cyan">LoRaWAN</span>
+              <span class="badge badge--blue">GSM Backup</span>
+              <span class="badge badge--green">Low-Cost</span>
+            </div>
+          </div>
+          <div class="card anim-left delay-6" style="border-left: 4px solid var(--accent-blue);">
+            <h4 style="color: var(--accent-blue);">Real-Time Data Processing</h4>
+            <p class="mt-1" style="line-height: 1.8;">
+              Cloud or local server collects sensor data <strong>every 5–10 minutes</strong>. Data is validated, cleaned, and stored in a real-time database for immediate analysis and historical reference.
+            </p>
+            <div class="flex gap-2 mt-2" style="flex-wrap: wrap;">
+              <span class="badge badge--blue">5-10 min intervals</span>
+              <span class="badge badge--orange">Real-Time DB</span>
+            </div>
+          </div>
+        </div>
+        <div class="anim-zoom delay-5">
+          <!-- Sensor Network SVG -->
+          <svg viewBox="0 0 360 360" fill="none" style="width:100%; max-width:380px;">
+            <rect width="360" height="360" rx="16" fill="#f0f7ff"/>
+            <!-- River -->
+            <path d="M0 180 Q60 160 120 180 Q180 200 240 180 Q300 160 360 180" stroke="#3498db" stroke-width="20" opacity="0.15" stroke-linecap="round" fill="none"/>
+            <!-- Sensor nodes -->
+            <g class="float">
+              <circle cx="80" cy="120" r="18" fill="#00bcd4" opacity="0.9"/>
+              <text x="80" y="125" text-anchor="middle" font-size="14" fill="white">📡</text>
+              <circle cx="80" cy="120" r="24" fill="none" stroke="#00bcd4" opacity="0.3" stroke-width="1.5">
+                <animate attributeName="r" values="24;32;24" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.3;0;0.3" dur="2s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+            <g>
+              <circle cx="180" cy="160" r="18" fill="#3498db" opacity="0.9"/>
+              <text x="180" y="165" text-anchor="middle" font-size="14" fill="white">🌧️</text>
+              <circle cx="180" cy="160" r="24" fill="none" stroke="#3498db" opacity="0.3" stroke-width="1.5">
+                <animate attributeName="r" values="24;32;24" dur="2.5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.3;0;0.3" dur="2.5s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+            <g class="float" style="animation-delay: 1s;">
+              <circle cx="280" cy="130" r="18" fill="#00bcd4" opacity="0.9"/>
+              <text x="280" y="135" text-anchor="middle" font-size="14" fill="white">📡</text>
+              <circle cx="280" cy="130" r="24" fill="none" stroke="#00bcd4" opacity="0.3" stroke-width="1.5">
+                <animate attributeName="r" values="24;32;24" dur="1.8s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.3;0;0.3" dur="1.8s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+            <!-- Connection lines -->
+            <line x1="98" y1="128" x2="162" y2="152" stroke="#3498db" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.4"/>
+            <line x1="198" y1="152" x2="262" y2="138" stroke="#3498db" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.4"/>
+            <!-- Central server -->
+            <rect x="145" y="240" width="70" height="50" rx="8" fill="#1a5276" opacity="0.9"/>
+            <text x="180" y="260" text-anchor="middle" font-size="10" fill="white" font-weight="600">SERVER</text>
+            <text x="180" y="278" text-anchor="middle" font-size="16" fill="white">☁️</text>
+            <!-- Lines to server -->
+            <line x1="80" y1="138" x2="160" y2="240" stroke="#1a5276" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+            <line x1="180" y1="178" x2="180" y2="240" stroke="#1a5276" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+            <line x1="280" y1="148" x2="200" y2="240" stroke="#1a5276" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+            <!-- Labels -->
+            <text x="80" y="100" text-anchor="middle" font-size="9" fill="#555" font-weight="600">Water Level</text>
+            <text x="180" y="195" text-anchor="middle" font-size="9" fill="#555" font-weight="600">Rain Gauge</text>
+            <text x="280" y="110" text-anchor="middle" font-size="9" fill="#555" font-weight="600">Flow Sensor</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 14: CORE FEATURES PART 2 ==================== -->
+  <section class="slide slide--light" id="slide-14">
+    <div class="section-number">14</div>
+    <div class="slide__content">
+      <span class="badge badge--blue anim-fade delay-1">Core Features — Part 2</span>
+      <h2 class="anim-up delay-2 mt-2" style="color: var(--primary-blue);">Predictive Analytics, Mobile App &amp; Integration</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="grid-3 mt-3">
+        <div class="card anim-up delay-4" style="border-top: 4px solid var(--accent-orange);">
+          <div style="font-size: 1.5rem; margin-bottom: 12px;">🧠</div>
+          <h4 style="color: var(--accent-orange);">Predictive Analytics</h4>
+          <p style="line-height: 1.7;">
+            Machine Learning models (<strong>LSTM</strong> or <strong>Random Forest</strong>) forecast flood levels <strong>1–6 hours ahead</strong> using sensor data + PAGASA weather API. Time-series forecasting combined with classification for risk levels (low/medium/high).
+          </p>
+          <div class="flex gap-1 mt-2" style="flex-wrap:wrap;">
+            <span class="badge badge--orange">LSTM</span>
+            <span class="badge badge--orange">Random Forest</span>
+          </div>
+        </div>
+
+        <div class="card anim-up delay-5" style="border-top: 4px solid var(--accent-blue);">
+          <div style="font-size: 1.5rem; margin-bottom: 12px;">📱</div>
+          <h4 style="color: var(--accent-blue);">Mobile / Web App</h4>
+          <p style="line-height: 1.7;">
+            <strong>Personalized SMS/app push alerts</strong> based on user location (GPS/geofencing). Includes <strong>crowdsourced reports</strong> from residents and <strong>evacuation route maps</strong> with safest paths calculated in real-time.
+          </p>
+          <div class="flex gap-1 mt-2" style="flex-wrap:wrap;">
+            <span class="badge badge--blue">GPS Alerts</span>
+            <span class="badge badge--blue">Crowdsourced</span>
+          </div>
+        </div>
+
+        <div class="card anim-up delay-6" style="border-top: 4px solid var(--accent-green);">
+          <div style="font-size: 1.5rem; margin-bottom: 12px;">🔗</div>
+          <h4 style="color: var(--accent-green);">Integration</h4>
+          <p style="line-height: 1.7;">
+            Automatic feed to <strong>LGU dashboard</strong>, <strong>PAGASA</strong>, and <strong>barangay officials</strong>. Seamless data sharing with national disaster agencies ensures coordinated, multi-level response.
+          </p>
+          <div class="flex gap-1 mt-2" style="flex-wrap:wrap;">
+            <span class="badge badge--green">LGU Dashboard</span>
+            <span class="badge badge--green">PAGASA API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 15: KEY ALGORITHMS ==================== -->
+  <section class="slide slide--blue" id="slide-15">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">15</div>
+    <div class="slide__content">
+      <span class="badge anim-fade delay-1" style="background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9);">CS24 Relevance</span>
+      <h2 class="anim-up delay-2 mt-2">Key Algorithms</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div class="grid-2 mt-3" style="gap: 20px;">
+        <div class="card card--blue anim-left delay-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span style="font-size: 1.3rem;">🗺️</span>
+            <h4 style="margin-bottom: 0;">Graph Algorithms</h4>
+          </div>
+          <p style="line-height: 1.7;">
+            <strong>Dijkstra</strong> or <strong>A*</strong> for shortest safe evacuation routes. Model roads as a graph; avoid flooded edges. Dynamically update edge weights based on real-time water-level data.
+          </p>
+          <div class="algo-box mt-2" style="background: rgba(0,0,0,0.2); border-left-color: var(--accent-cyan);">
+            Graph G = (V, E) where V = intersections, E = road segments<br>
+            weight(e) = distance × flood_risk_factor(e)<br>
+            path = A*(start, shelter, G)
+          </div>
+        </div>
+
+        <div class="card card--blue anim-right delay-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span style="font-size: 1.3rem;">🚛</span>
+            <h4 style="margin-bottom: 0;">Optimization — VRP</h4>
+          </div>
+          <p style="line-height: 1.7;">
+            <strong>Vehicle Routing Problem (VRP)</strong> heuristics for rescue truck scheduling. Efficiently assign rescue vehicles to pickup points while minimizing total travel time and maximizing lives saved.
+          </p>
+          <div class="algo-box mt-2" style="background: rgba(0,0,0,0.2); border-left-color: var(--accent-cyan);">
+            Minimize: Σ travel_time(route_i)<br>
+            Subject to: capacity, time windows, road access
+          </div>
+        </div>
+
+        <div class="card card--blue anim-left delay-6">
+          <div class="flex items-center gap-2 mb-2">
+            <span style="font-size: 1.3rem;">📊</span>
+            <h4 style="margin-bottom: 0;">Data Structures</h4>
+          </div>
+          <p style="line-height: 1.7;">
+            <strong>Priority queues</strong> and <strong>dynamic arrays</strong> for real-time sensor data handling. Priority queues ensure the most critical sensor readings are processed first, while dynamic arrays handle variable data streams.
+          </p>
+        </div>
+
+        <div class="card card--blue anim-right delay-7">
+          <div class="flex items-center gap-2 mb-2">
+            <span style="font-size: 1.3rem;">🧠</span>
+            <h4 style="margin-bottom: 0;">Machine Learning</h4>
+          </div>
+          <p style="line-height: 1.7;">
+            <strong>Time-series forecasting (LSTM)</strong> + classification for risk levels (low/medium/high). Models trained on historical + live data to predict flood levels 1–6 hours in advance.
+          </p>
+        </div>
+      </div>
+
+      <div class="highlight-box anim-up delay-9 mt-3" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15);">
+        <p style="font-size: 0.9rem; line-height: 1.7;">
+          <strong>Key Expansion/Scheduling:</strong> Similar to AES rounds — repeated data validation and alert generation cycles ensure continuous, reliable monitoring with each cycle refining predictions and alerts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 16: SYSTEM ARCHITECTURE ==================== -->
+  <section class="slide slide--white" id="slide-16">
+    <div class="section-number">16</div>
+    <div class="slide__content slide__content--centered">
+      <p class="label anim-fade delay-1" style="color: var(--accent-blue);">System Design</p>
+      <h2 class="anim-up delay-2" style="color: var(--primary-blue);">System Architecture</h2>
+      <div class="divider anim-fade delay-3"></div>
+      <p class="subtitle anim-up delay-3" style="color: var(--dark-gray); max-width: 700px;">
+        Sensors → Telemetry → Database (real-time) → ML Prediction Engine → Alert Engine → User App + LGU Dashboard
+      </p>
+
+      <div class="anim-zoom delay-5 mt-4" style="width: 100%; max-width: 950px;">
+        <svg viewBox="0 0 950 260" fill="none" style="width: 100%;">
+          <!-- Nodes -->
+          <g>
+            <!-- Sensors -->
+            <rect x="10" y="90" width="120" height="80" rx="12" fill="#00bcd4" opacity="0.9"/>
+            <text x="70" y="125" text-anchor="middle" font-size="13" fill="white" font-weight="600">Sensors</text>
+            <text x="70" y="148" text-anchor="middle" font-size="22" fill="white">📡</text>
+
+            <!-- Telemetry -->
+            <rect x="175" y="90" width="120" height="80" rx="12" fill="#2980b9"/>
+            <text x="235" y="125" text-anchor="middle" font-size="13" fill="white" font-weight="600">Telemetry</text>
+            <text x="235" y="148" text-anchor="middle" font-size="22" fill="white">📶</text>
+
+            <!-- Database -->
+            <rect x="340" y="90" width="120" height="80" rx="12" fill="#1a5276"/>
+            <text x="400" y="125" text-anchor="middle" font-size="13" fill="white" font-weight="600">Database</text>
+            <text x="400" y="148" text-anchor="middle" font-size="20" fill="white">🗄️</text>
+
+            <!-- ML Engine -->
+            <rect x="505" y="80" width="130" height="100" rx="14" fill="#e67e22" class="pulse-glow"/>
+            <text x="570" y="120" text-anchor="middle" font-size="13" fill="white" font-weight="700">ML Prediction</text>
+            <text x="570" y="140" text-anchor="middle" font-size="13" fill="white" font-weight="700">Engine</text>
+            <text x="570" y="165" text-anchor="middle" font-size="22" fill="white">🧠</text>
+
+            <!-- Alert Engine -->
+            <rect x="680" y="90" width="120" height="80" rx="12" fill="#e74c3c"/>
+            <text x="740" y="125" text-anchor="middle" font-size="13" fill="white" font-weight="600">Alert Engine</text>
+            <text x="740" y="148" text-anchor="middle" font-size="22" fill="white">🚨</text>
+
+            <!-- App + Dashboard -->
+            <rect x="845" y="70" width="95" height="50" rx="10" fill="#27ae60"/>
+            <text x="892" y="100" text-anchor="middle" font-size="11" fill="white" font-weight="600">User App</text>
+            <rect x="845" y="140" width="95" height="50" rx="10" fill="#1a5276"/>
+            <text x="892" y="170" text-anchor="middle" font-size="11" fill="white" font-weight="600">LGU Dashboard</text>
+          </g>
+
+          <!-- Arrows -->
+          <g stroke="#bdc3c7" stroke-width="2.5" fill="none" marker-end="url(#arrowhead)">
+            <line x1="130" y1="130" x2="172" y2="130"/>
+            <line x1="295" y1="130" x2="337" y2="130"/>
+            <line x1="460" y1="130" x2="502" y2="130"/>
+            <line x1="635" y1="130" x2="677" y2="130"/>
+            <line x1="800" y1="115" x2="842" y2="95"/>
+            <line x1="800" y1="145" x2="842" y2="165"/>
+          </g>
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#bdc3c7"/>
+            </marker>
+          </defs>
+
+          <!-- Labels below -->
+          <text x="70" y="200" text-anchor="middle" font-size="9" fill="#999">IoT / LoRaWAN</text>
+          <text x="235" y="200" text-anchor="middle" font-size="9" fill="#999">Data Relay</text>
+          <text x="400" y="200" text-anchor="middle" font-size="9" fill="#999">Real-Time Store</text>
+          <text x="570" y="210" text-anchor="middle" font-size="9" fill="#999">LSTM / Random Forest</text>
+          <text x="740" y="200" text-anchor="middle" font-size="9" fill="#999">SMS / Push / Sirens</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 17: IMPLEMENTATION STEPS ==================== -->
+  <section class="slide slide--light" id="slide-17">
+    <div class="section-number">17</div>
+    <div class="slide__content slide__content--split">
+      <div>
+        <p class="label anim-fade delay-1" style="color: var(--accent-blue);">Roadmap</p>
+        <h2 class="anim-left delay-2" style="color: var(--primary-blue);">Implementation Steps</h2>
+        <div class="divider anim-fade delay-3"></div>
+
+        <div class="timeline mt-3">
+          <div class="timeline__item anim-up delay-4">
+            <h4>Step 1: Sensor Deployment</h4>
+            <p>Deploy IoT sensors in high-risk Iligan areas (e.g., near rivers, creeks, and flood-prone barangays). Establish LoRaWAN/GSM connectivity.</p>
+          </div>
+          <div class="timeline__item anim-up delay-5">
+            <h4>Step 2: App Development</h4>
+            <p>Develop mobile/web app with secure user authentication. Include GPS-based alerts, crowdsourced reporting, and evacuation route maps.</p>
+          </div>
+          <div class="timeline__item anim-up delay-6">
+            <h4>Step 3: ML Model Training</h4>
+            <p>Train ML models on historical + live data. Fine-tune LSTM and Random Forest models for accurate 1–6 hour flood-level forecasting.</p>
+          </div>
+          <div class="timeline__item anim-up delay-7">
+            <h4>Step 4: Testing &amp; Drills</h4>
+            <p>Test with simulations and community drills. Validate alert accuracy, evacuation route safety, and system reliability under stress.</p>
+          </div>
+          <div class="timeline__item anim-up delay-8">
+            <h4>Step 5: Scale to Mindanao</h4>
+            <p>Scale to other Mindanao cities. Expand sensor network, partner with LGUs, and integrate with PAGASA's national systems.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-right delay-5">
+        <!-- Implementation roadmap SVG -->
+        <svg viewBox="0 0 320 420" fill="none" style="width:100%; max-width:340px;">
+          <rect width="320" height="420" rx="16" fill="#f0f7ff"/>
+          <!-- Steps as stacked cards -->
+          <g>
+            <rect x="30" y="20" width="260" height="60" rx="10" fill="#00bcd4" opacity="0.9"/>
+            <text x="60" y="48" font-size="11" fill="white" font-weight="700">1. Sensor Deployment</text>
+            <text x="60" y="64" font-size="9" fill="rgba(255,255,255,0.8)">IoT in high-risk areas</text>
+            <text x="40" y="55" font-size="16" fill="white">📡</text>
+          </g>
+          <g>
+            <rect x="30" y="100" width="260" height="60" rx="10" fill="#3498db"/>
+            <text x="60" y="128" font-size="11" fill="white" font-weight="700">2. App Development</text>
+            <text x="60" y="144" font-size="9" fill="rgba(255,255,255,0.8)">Mobile + Web + Auth</text>
+            <text x="40" y="135" font-size="16" fill="white">📱</text>
+          </g>
+          <g>
+            <rect x="30" y="180" width="260" height="60" rx="10" fill="#e67e22"/>
+            <text x="60" y="208" font-size="11" fill="white" font-weight="700">3. ML Model Training</text>
+            <text x="60" y="224" font-size="9" fill="rgba(255,255,255,0.8)">LSTM + Random Forest</text>
+            <text x="40" y="215" font-size="16" fill="white">🧠</text>
+          </g>
+          <g>
+            <rect x="30" y="260" width="260" height="60" rx="10" fill="#9b59b6"/>
+            <text x="60" y="288" font-size="11" fill="white" font-weight="700">4. Testing &amp; Drills</text>
+            <text x="60" y="304" font-size="9" fill="rgba(255,255,255,0.8)">Simulations + community</text>
+            <text x="40" y="295" font-size="16" fill="white">🧪</text>
+          </g>
+          <g>
+            <rect x="30" y="340" width="260" height="60" rx="10" fill="#27ae60"/>
+            <text x="60" y="368" font-size="11" fill="white" font-weight="700">5. Scale to Mindanao</text>
+            <text x="60" y="384" font-size="9" fill="rgba(255,255,255,0.8)">Expand + LGU partnerships</text>
+            <text x="40" y="375" font-size="16" fill="white">🚀</text>
+          </g>
+          <!-- Connecting arrows -->
+          <g stroke="#bdc3c7" stroke-width="1.5">
+            <line x1="160" y1="80" x2="160" y2="100"/>
+            <line x1="160" y1="160" x2="160" y2="180"/>
+            <line x1="160" y1="240" x2="160" y2="260"/>
+            <line x1="160" y1="320" x2="160" y2="340"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 18: EXPECTED BENEFITS ==================== -->
+  <section class="slide slide--blue" id="slide-18">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">18</div>
+    <div class="slide__content slide__content--centered">
+      <p class="label anim-fade delay-1">Impact &amp; Results</p>
+      <h2 class="anim-zoom delay-2">Expected Benefits</h2>
+      <div class="divider anim-fade delay-3"></div>
+      <p class="subtitle anim-fade delay-3" style="max-width: 650px;">If implemented perfectly, FloodGuard can deliver transformative results:</p>
+
+      <div class="grid-4 mt-4" style="max-width: 950px; align-items: stretch;">
+        <div class="card card--blue anim-up-bounce delay-4 text-center" style="padding: 30px 20px; min-height: 180px;">
+          <div class="stat__value anim-fade delay-5" style="color: var(--accent-cyan);" data-count="6" data-prefix="1-" data-suffix=" hrs">1-6 hrs</div>
+          <div class="stat__label" style="color: rgba(255,255,255,0.7); margin-top: 8px;">Accurate Lead Time</div>
+          <p class="text-xs mt-1 opacity-50">Advance flood level prediction</p>
+        </div>
+        <div class="card card--blue anim-up-bounce delay-5 text-center" style="padding: 30px 20px; min-height: 180px;">
+          <div class="stat__value anim-fade delay-6" style="color: var(--accent-cyan);" data-count="100" data-suffix="%">100%</div>
+          <div class="stat__label" style="color: rgba(255,255,255,0.7); margin-top: 8px;">Barangay Coverage</div>
+          <p class="text-xs mt-1 opacity-50">Via mobile, even low-internet via SMS</p>
+        </div>
+        <div class="card card--blue anim-up-bounce delay-6 text-center" style="padding: 30px 20px; min-height: 180px;">
+          <div class="stat__value anim-fade delay-7" style="color: var(--accent-cyan);" data-count="70" data-prefix="50-" data-suffix="%">50-70%</div>
+          <div class="stat__label" style="color: rgba(255,255,255,0.7); margin-top: 8px;">Response Time Reduction</div>
+          <p class="text-xs mt-1 opacity-50">Based on similar systems worldwide</p>
+        </div>
+        <div class="card card--blue anim-up-bounce delay-7 text-center" style="padding: 30px 20px; min-height: 180px;">
+          <div style="font-size: 2.5rem; margin-bottom: 8px;">❤️</div>
+          <div class="stat__label" style="color: rgba(255,255,255,0.7); margin-top: 8px;">Save Lives</div>
+          <p class="text-xs mt-1 opacity-50">Cut economic losses significantly</p>
+        </div>
+      </div>
+
+      <div class="highlight-box anim-up delay-9 mt-4" style="max-width: 800px; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15);">
+        <p style="font-size: 0.95rem; line-height: 1.7; text-align: center;">
+          Reach <strong>100% of barangays</strong> via mobile (even low-internet areas via SMS). Reduce response time by <strong>50–70%</strong> based on similar systems. Save lives and cut economic losses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 19: CONCLUSION ==================== -->
+  <section class="slide slide--white" id="slide-19">
+    <div class="section-number">19</div>
+    <div class="slide__content slide__content--centered">
+      <p class="label anim-fade delay-1" style="color: var(--accent-blue);">Section 5</p>
+      <h2 class="anim-up delay-2" style="color: var(--primary-blue); font-size: 2.4rem;">Conclusion</h2>
+      <div class="divider anim-fade delay-3"></div>
+
+      <div style="max-width: 800px;" class="mt-3">
+        <p class="anim-up delay-4" style="font-size: 1.1rem; line-height: 1.9; text-align: center;">
+          This CS project is <strong>practical</strong>, <strong>low-cost after initial setup</strong>, and <strong>highly relevant</strong> to Iligan City's needs.
+        </p>
+
+        <div class="grid-4 mt-4" style="max-width: 800px;">
+          <div class="anim-up-bounce delay-5 text-center" style="padding: 16px;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(52,152,219,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 1.5rem;">📡</div>
+            <p class="font-semibold text-sm" style="color: var(--primary-blue);">IoT</p>
+          </div>
+          <div class="anim-up-bounce delay-6 text-center" style="padding: 16px;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(230,126,34,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 1.5rem;">🧠</div>
+            <p class="font-semibold text-sm" style="color: var(--accent-orange);">Machine Learning</p>
+          </div>
+          <div class="anim-up-bounce delay-7 text-center" style="padding: 16px;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(39,174,96,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 1.5rem;">🗺️</div>
+            <p class="font-semibold text-sm" style="color: var(--accent-green);">Algorithms</p>
+          </div>
+          <div class="anim-up-bounce delay-8 text-center" style="padding: 16px;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(0,188,212,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 1.5rem;">📱</div>
+            <p class="font-semibold text-sm" style="color: var(--accent-cyan);">Mobile Tech</p>
+          </div>
+        </div>
+
+        <p class="anim-up delay-9 mt-3" style="font-size: 1.05rem; line-height: 1.9; text-align: center;">
+          It combines <strong>IoT</strong>, <strong>ML</strong>, <strong>algorithms</strong>, and <strong>mobile tech</strong> into one complete solution — directly addressing the gaps identified in existing systems and providing Iligan City and Northern Mindanao with the tools they need to save lives and protect communities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 20: THANK YOU ==================== -->
+  <section class="slide slide--gradient" id="slide-20">
+    <div class="bg-circles"><span></span><span></span><span></span></div>
+    <div class="section-number">20</div>
+    <div class="slide__content slide__content--centered">
+      <div class="anim-zoom delay-1" style="margin-bottom: 20px;">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <circle cx="45" cy="45" r="42" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <circle cx="45" cy="45" r="30" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+          <path d="M25 55 Q35 45 45 55 Q55 65 65 55" stroke="#00bcd4" stroke-width="3" fill="none" stroke-linecap="round">
+            <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M25 55 Q35 45 45 55 Q55 65 65 55;M25 55 Q35 65 45 55 Q55 45 65 55;M25 55 Q35 45 45 55 Q55 65 65 55"/>
+          </path>
+          <text x="45" y="40" text-anchor="middle" font-size="24" fill="white">🛡️</text>
+        </svg>
+      </div>
+
+      <h2 class="anim-up delay-2" style="font-size: 2.8rem;">Thank You</h2>
+      <div class="divider anim-fade delay-3"></div>
+      <p class="subtitle anim-up delay-4" style="max-width: 600px;">
+        Flood Monitoring and Early Warning System for Disaster Preparedness
+      </p>
+      <p class="anim-fade delay-5 mt-1 opacity-70" style="font-size: 0.9rem;">
+        A Computer Science Solution for Flooding in the Philippines
+      </p>
+
+      <div class="mt-4 anim-up delay-6" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <p style="font-size: 0.9rem; opacity: 0.7;">Presented by</p>
+        <p style="font-size: 1.4rem; font-weight: 700;">Uelmark G. Valdehueza</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">Bachelor of Science in Computer Science — Second Year (Set B)</p>
+        <div style="margin-top: 12px; padding: 8px 22px; border: 1px solid rgba(255,255,255,0.25); border-radius: 24px; font-size: 0.82rem; opacity: 0.7;">
+          For: Sir <strong>Syril Glein Flores</strong> &nbsp;|&nbsp; Subject: <strong>CS24</strong>
+        </div>
+      </div>
+
+      <div class="anim-fade delay-8 mt-4">
+        <p style="font-size: 0.75rem; opacity: 0.4;">Localized FloodGuard — Iligan City &amp; Northern Mindanao</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END PRESENTATION -->
+
+<!-- Slide Counter / Pagination -->
+<div class="slide-counter">
+  <button class="slide-counter__btn" id="btn-prev" title="Previous (←)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <span class="slide-counter__text">1 / 20</span>
+  <button class="slide-counter__btn" id="btn-next" title="Next (→)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+<!-- Keyboard Hint -->
+<div class="keyboard-hint">
+  <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+  <span><kbd>S</kbd> Sidebar</span>
+  <span><kbd>H</kbd> Hide UI</span>
+  <span><kbd>F</kbd> Fullscreen</span>
+</div>
+
+<!-- Scripts -->
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/sidebar.js"></script>
+
+</body>
+</html>
